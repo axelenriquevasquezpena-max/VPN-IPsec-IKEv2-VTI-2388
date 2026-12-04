@@ -28,3 +28,16 @@ Cinco capturas originales recibidas del autor el 2026-12-04, revisadas visualmen
 | isp-rutas-interfaces.png | Captura del autor | A72D5B3124EE0571F48289F426116D5EACDBEEF6DFE15239019CF3228BBDF020 |
 | r1-ikev2-ipsec.png | Captura del autor | CBC00508449C45452E6E88060B891238E10EC081F1131CEF7F2AE446D41D94C4 |
 | r2-ikev2-ipsec.png | Captura del autor | C2DB0D8927B0DD3EF0FC7077DA6DFA11D4165A436C19CF67651368DD43144B50 |
+
+## NAT, contadores posteriores y reactivación
+
+Seis capturas originales del autor recibidas el 2026-12-04, revisadas visualmente y copiadas sin edición. Las imágenes de clientes recibidas en el mismo envío y la captura posterior de traceroute no se incorporan porque contienen identificación personal. El README describe sus resultados y límites sin reproducir esa identificación.
+
+| Archivo | Origen | SHA-256 |
+|---|---|---|
+| r1-nat.png | Captura del autor | 56BBAA109533448AB5C2C3AF587C45172A620F06676EF6460764B0EC0A35A642 |
+| r2-nat.png | Captura del autor | 1F4F58B2D3AE247A00C4AD3C2744D240BC4113299E021079DF6BB1E7FD7D491B |
+| isp-nat.png | Captura del autor | 96C96A30F1BB3AF7D59663CF924C5A9922415C742A00E4EB37C447E387868A21 |
+| r1-ipsec-posterior.png | Captura del autor | 072F402BE3BDBD8B8FE28D297A4609B07747B33AF719B6A38D2D97BA59EE7646 |
+| r2-ipsec-posterior.png | Captura del autor | F7F51BA33386F672FC8A798A187E42A431C9404B30B547DEFB9C1CD2FB2A0E0D |
+| r1-reactivacion.png | Captura del autor | 006299D7CCBB219B664C4C9B37D41EBE66D8D233F9C5E2C174925B0C16182D53 |

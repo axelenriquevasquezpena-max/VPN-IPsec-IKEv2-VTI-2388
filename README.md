@@ -134,9 +134,46 @@ El [inventario de evidencias](imagenes/INVENTARIO.md) registra origen, límites 
 
 ## Pruebas reportadas y pendientes de respaldo
 
-Faltan evidencias de ping entre sedes, Internet desde ambas Kali, incremento de contadores IPsec, SSH y HTTP, traceroute y dependencia del túnel: fallo entre sedes al desactivarlo, mantenimiento de Internet y recuperación al reactivarlo. IKEv2 READY sí está documentado en ambos routers, así como contadores IPsec no nulos sin errores visibles; Tunnel0 up/up de R2 aparece en la salida de texto. Estas observaciones no sustituyen las pruebas de los servicios.
+Se recibieron capturas de ambas Kali con sus direcciones, rutas e Internet (4 respuestas de 4, sin pérdida en cada cliente), ping al servidor, página web y sesión SSH. Otra captura muestra ping al servidor con 100 % de pérdida, timeout de HTTP y de conexión SSH, mientras el ping a Internet obtiene 4 respuestas de 4. Tras la reactivación se observa ping al servidor sin pérdida, respuesta HTML y acceso SSH. Estas imágenes permanecen fuera del repositorio público porque contienen identificación personal. Por ello aún falta incorporar versiones aptas para publicación para cumplir el requisito de imágenes incrustadas de cada objetivo.
+
+La última captura de traceroute muestra tres saltos: 10.23.88.1, 172.23.88.10 y 10.88.23.10, coherentes con el gateway de la sede de usuarios, el extremo remoto de Tunnel0 y el servidor. Sustituye como evidencia útil a la captura previa de un solo salto, cuyo origen no estaba claro. La nueva imagen también contiene identificación personal y queda fuera del repositorio público.
 
 Para respaldarlas se necesitan capturas o salidas antes/durante/después, identificando el dispositivo y momento. Un único contador IPsec no acredita un incremento: hacen falta dos lecturas comparables. La prueba de caída requiere observaciones separadas de ping, SSH, HTTP e Internet.
+
+### Traducciones NAT y estadísticas
+
+![Traducciones y estadísticas NAT en R1](imagenes/r1-nat.png)
+
+R1 muestra traducciones de la LAN 10.23.88.0/24 hacia 172.23.88.1, Gi2 como interfaz interna y Gi1 como externa, y 29 traducciones dinámicas activas. La captura conserva un error de escritura inicial del comando de estadísticas y su ejecución correcta posterior. Algunas columnas de las traducciones están recortadas a la derecha.
+
+![Estadísticas NAT en R2 sin entradas activas](imagenes/r2-nat.png)
+
+R2 muestra cero traducciones activas en ese instante, 186 hits y 63 traducciones expiradas. Se documenta lo observado, sin presentarlo como una tabla con sesiones activas ni como prueba de fallo. Para mostrar una traducción actual de esa sede se puede consultar la tabla mientras Kali 2 genera tráfico hacia Internet.
+
+![Traducciones y estadísticas NAT en ISP](imagenes/isp-nat.png)
+
+El ISP muestra traducciones de 172.23.88.1 hacia 192.168.42.80, Fa0/0 y Fa0/1 como interfaces internas y Fa1/0 como externa, con 32 traducciones dinámicas activas. La imagen respalda el segundo nivel de NAT para el tráfico visible de R1; no muestra una entrada de R2 en ese momento.
+
+### Lecturas posteriores de IPsec
+
+![Asociaciones IPsec completas en R1](imagenes/r1-ipsec-posterior.png)
+
+![Asociaciones IPsec completas en R2](imagenes/r2-ipsec-posterior.png)
+
+Las nuevas capturas muestran asociaciones ESP de entrada y salida ACTIVE(ACTIVE) en ambos extremos. Comparadas con las primeras capturas, mantienen los SPI visibles y muestran estos incrementos:
+
+| Router | Encapsulados: anterior → posterior | Desencapsulados: anterior → posterior | Errores envío / recepción posteriores |
+|---|---|---|---|
+| R1 | 15 → 242 (+227) | 13 → 208 (+195) | 0 / 0 |
+| R2 | 51 → 246 (+195) | 55 → 282 (+227) | 0 / 0 |
+
+Los contadores de cifrado y descifrado coinciden con encapsulación y desencapsulación, respectivamente. Esto respalda tráfico IPsec adicional entre las lecturas; no se atribuye todo el incremento a un único ping ni se supone que las capturas fueron simultáneas.
+
+### Reactivación de Tunnel0 en R1
+
+![Reactivación de Tunnel0 y negociación IKEv2 en R1](imagenes/r1-reactivacion.png)
+
+La captura contiene `no shutdown`. La consulta inmediata de interfaces todavía muestra Tunnel0 up/down; después aparece el evento de protocolo up y una nueva asociación IKEv2 READY, junto con la anterior en DELETE. Se conserva esta transición sin describir la primera consulta como up/up. Las pruebas de recuperación del cliente se recibieron por separado y permanecen fuera del repositorio público por contener identificación personal.
 
 ## Video y entrega
 
