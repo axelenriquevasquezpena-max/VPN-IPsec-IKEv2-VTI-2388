@@ -8,7 +8,7 @@
 
 Este proyecto documenta una práctica de conexión entre dos sedes en GNS3 mediante IPsec, negociación IKEv2 y una interfaz de túnel virtual (VTI). Busca separar la conectividad entre sedes, protegida por la VPN, de la salida a Internet y documentar las pruebas de red y servicios.
 
-La documentación se apoya en los cuatro running-config proporcionados por el autor, una captura de topología, cuatro capturas originales de Wireshark y salidas de interfaces y rutas de R2. Se recibieron también los requisitos del laboratorio. Las configuraciones están sanitizadas; las pruebas que aún carecen de evidencia se identifican como pendientes. No se ejecutó ninguna acción sobre GNS3 durante la preparación documental.
+La documentación se apoya en los cuatro running-config, la topología, cuatro capturas de Wireshark, cinco capturas de verificación de SW1/R1/ISP/R2 y salidas de interfaces y rutas de R2 proporcionadas por el autor. Se recibieron también los requisitos del laboratorio. Las configuraciones están sanitizadas; las pruebas que aún carecen de evidencia se identifican como pendientes. No se ejecutó ninguna acción sobre GNS3 durante la preparación documental.
 
 ## Topología
 
@@ -50,20 +50,53 @@ La captura recibida confirma estos enlaces y muestra los nodos NAT1, ISP, R1, R2
 | Kali 1 | eth0 | 10.23.88.21/24, DHCP; puede cambiar |
 | Kali 2 | eth0 | 10.88.23.10/24, estática |
 
-Las direcciones y máscaras de R1, R2 y Fa0/0–Fa0/1 del ISP están respaldadas por sus configuraciones. Las direcciones de Kali y la concesión de Fa1/0 proceden del resumen previo y necesitan salidas actuales. El pool DHCP de R1 anuncia 10.23.88.1 como gateway; 10.88.23.1 es el gateway previsto para Kali 2. La puerta de enlace del ISP reportada, 192.168.42.1, está pendiente de contrastar con su tabla de rutas.
+Las direcciones y máscaras de R1, R2 y Fa0/0–Fa0/1 del ISP están respaldadas por sus configuraciones. La captura del ISP confirma Fa1/0 con 192.168.42.80 por DHCP, la red conectada 192.168.42.0/24 y la ruta predeterminada por 192.168.42.1. R1 muestra una concesión activa para 10.23.88.21; faltan las salidas de los propios clientes para contrastar sus direcciones y rutas. El pool DHCP anuncia 10.23.88.1 como gateway; 10.88.23.1 es el gateway previsto para Kali 2.
 
 ## Configuración documentada
 
-- **Acceso:** SW1 configura Gi0/0 y Gi0/1 como puertos de acceso en VLAN 23. Gi0/1 tiene Port Security, aprendizaje sticky y modo restrict. El nombre USUARIOS y el máximo de una MAC proceden del resumen, pendientes de salidas de verificación. R1 configura DHCP para 10.23.88.0/24, excluye .1–.20 y anuncia gateway .1 y DNS 8.8.8.8/1.1.1.1.
-- **Enrutamiento:** R1 tiene ruta por defecto a 172.23.88.2 y R2 a 172.23.88.6; ambos dirigen la LAN remota por Tunnel0. La tabla suministrada de R2 confirma ambas rutas. El ISP no contiene rutas estáticas hacia las LAN en su configuración; falta su tabla de rutas para verificar el requisito completo.
+- **Acceso:** SW1 configura Gi0/0 y Gi0/1 como puertos de acceso en VLAN 23. La captura confirma VLAN 23 USUARIOS activa en ambos puertos y Port Security enabled, Secure-up, Restrict, máximo de una MAC, una MAC sticky y cero violaciones en Gi0/1. R1 configura DHCP para 10.23.88.0/24, excluye .1–.20 y anuncia gateway .1 y DNS 8.8.8.8/1.1.1.1.
+- **Enrutamiento:** R1 tiene ruta por defecto a 172.23.88.2 y R2 a 172.23.88.6; ambos dirigen la LAN remota por Tunnel0. La tabla de R2 confirma ambas rutas. La tabla del ISP muestra las dos redes WAN /30, la red 192.168.42.0/24 y la ruta por defecto; no contiene rutas específicas hacia 10.23.88.0/24 ni 10.88.23.0/24 en la captura recibida.
 - **NAT:** R1/R2 aplican overload por Gi1 con la ACL NAT-INTERNET. Cada ACL excluye de la traducción el tráfico entre las dos LAN y permite el restante tráfico de su LAN. Estos `deny` pertenecen a la selección de NAT, no a una ACL de filtrado aplicada a la interfaz. El ISP aplica overload por Fa1/0 para las dos subredes WAN /30.
-- **IKEv2:** ambos routers configuran proposal AES-CBC-256, integridad SHA-256 y grupo DH 14, una policy que referencia esa proposal, un keyring con el peer remoto y un profile con autenticación PSK local/remota. Las claves están redactadas. Faltan las salidas de SA para demostrar la negociación efectiva.
+- **IKEv2:** ambos routers configuran proposal AES-CBC-256, integridad SHA-256 y grupo DH 14, una policy que referencia esa proposal, un keyring con el peer remoto y un profile con autenticación PSK local/remota. Las claves están redactadas. Las capturas muestran READY en ambos extremos, AES-CBC con clave de 256 bits, PRF/hash SHA256, DH 14 y autenticación PSK.
 - **IPsec y VTI:** ambos configuran TS-VPN con `esp-aes 256`, `esp-sha256-hmac` y modo tunnel. PROFILE-IPSEC referencia ese transform set y PROFILE-IKEV2. Tunnel0 usa `tunnel mode ipsec ipv4`, origen Gi1, destino WAN del peer y protección con PROFILE-IPSEC.
 - **Servicios:** OpenSSH y Apache2 en Kali 2, accesibles desde Kali 1 según el resumen.
 
 Los cuatro archivos recibidos están en [configuraciones](configuraciones/README.md), con los cambios de sanitización documentados. La [guía de comandos](scripts/verificacion.txt) sirve para recoger evidencia; no es una transcripción de resultados.
 
 ## Evidencias originales disponibles
+
+### VLAN y Port Security en SW1
+
+![VLAN 23 USUARIOS y Port Security en Gi0/1](imagenes/sw1-vlan-port-security.png)
+
+VLAN 23 USUARIOS está activa en Gi0/0 y Gi0/1. Gi0/1 figura Secure-up, con modo Restrict, máximo de una dirección MAC, una dirección sticky y cero violaciones. Esto muestra el estado observado, no una prueba de provocar una infracción.
+
+### Concesión DHCP en R1
+
+![Concesión DHCP activa en R1](imagenes/r1-dhcp.png)
+
+La dirección 10.23.88.21 aparece como concesión automática activa por GigabitEthernet2. La captura del router no sustituye una comprobación de conectividad desde el cliente.
+
+### Rutas e interfaces del ISP
+
+![Tabla de rutas e interfaces del ISP](imagenes/isp-rutas-interfaces.png)
+
+Fa0/0, Fa0/1 y Fa1/0 aparecen up/up. La ruta por defecto usa 192.168.42.1 y no se observan rutas específicas hacia las LAN de las sedes. Esta tabla no implica aislamiento por sí sola ni demuestra salida efectiva a Internet desde los clientes.
+
+### Asociaciones IKEv2 e IPsec
+
+![IKEv2 e IPsec en R1](imagenes/r1-ikev2-ipsec.png)
+
+![IKEv2 e IPsec en R2](imagenes/r2-ikev2-ipsec.png)
+
+Ambos extremos muestran IKEv2 READY. Las salidas IPsec corresponden a Tunnel0 y muestran el transform ESP AES-256/SHA256-HMAC. Los contadores visibles son:
+
+| Router | Encapsulados / cifrados | Desencapsulados / descifrados | Errores envío / recepción |
+|---|---:|---:|---:|
+| R1 | 15 / 15 | 13 / 13 | 0 / 0 |
+| R2 | 51 / 51 | 55 / 55 | 0 / 0 |
+
+Son lecturas individuales tomadas en momentos distintos, no una medición sincronizada ni una demostración de incremento. La salida de R1 está recortada y la de R2 termina en `--More--`; no se atribuye a ellas información de las secciones no visibles. La línea `PFS (Y/N): N` corresponde a IPsec y no contradice el grupo DH 14 mostrado para IKEv2.
 
 ### Interfaces, rutas y eventos de R2
 
@@ -101,7 +134,7 @@ El [inventario de evidencias](imagenes/INVENTARIO.md) registra origen, límites 
 
 ## Pruebas reportadas y pendientes de respaldo
 
-El resumen menciona ping entre sedes sin pérdida, Internet desde ambas Kali, IKEv2 READY, asociaciones IPsec ACTIVE, aumento de contadores sin errores, SSH y HTTP operativos. También describe pérdida de conectividad entre sedes con el túnel desactivado, mantenimiento de Internet y recuperación al reactivarlo. **Faltan evidencias originales de estas pruebas.** El estado up/up de Tunnel0 en R2 sí aparece en la salida recibida, pero no sustituye esas comprobaciones.
+Faltan evidencias de ping entre sedes, Internet desde ambas Kali, incremento de contadores IPsec, SSH y HTTP, traceroute y dependencia del túnel: fallo entre sedes al desactivarlo, mantenimiento de Internet y recuperación al reactivarlo. IKEv2 READY sí está documentado en ambos routers, así como contadores IPsec no nulos sin errores visibles; Tunnel0 up/up de R2 aparece en la salida de texto. Estas observaciones no sustituyen las pruebas de los servicios.
 
 Para respaldarlas se necesitan capturas o salidas antes/durante/después, identificando el dispositivo y momento. Un único contador IPsec no acredita un incremento: hacen falta dos lecturas comparables. La prueba de caída requiere observaciones separadas de ping, SSH, HTTP e Internet.
 

@@ -16,3 +16,15 @@ Captura proporcionada directamente por el autor el 2026-12-04. Copia sin edició
 | Archivo | Origen | SHA-256 |
 |---|---|---|
 | topologia.png | Adjunto de topología del autor | 19F8FB429005C51086534ED163B21015B70C218A4F53A6A99B2E7A6101FD6D71 |
+
+## Verificación de acceso, DHCP, ISP y VPN
+
+Cinco capturas originales recibidas del autor el 2026-12-04, revisadas visualmente y conservadas sin edición. Muestran identificadores de red del laboratorio, pero no claves PSK ni credenciales. Las salidas IPsec están incompletas en su parte inferior. No se reconstruyen las secciones ausentes.
+
+| Archivo | Origen | SHA-256 |
+|---|---|---|
+| sw1-vlan-port-security.png | Captura del autor | BDB4044686E47E0FC7E2D531F5FED3E087D0A9B2C642D93A808BACC4A9192FE6 |
+| r1-dhcp.png | Captura del autor | 439A3ABF3514A9722154BEF6936DDEAC2D1310846DA9CADBC46E888235FD9F4B |
+| isp-rutas-interfaces.png | Captura del autor | A72D5B3124EE0571F48289F426116D5EACDBEEF6DFE15239019CF3228BBDF020 |
+| r1-ikev2-ipsec.png | Captura del autor | CBC00508449C45452E6E88060B891238E10EC081F1131CEF7F2AE446D41D94C4 |
+| r2-ikev2-ipsec.png | Captura del autor | C2DB0D8927B0DD3EF0FC7077DA6DFA11D4165A436C19CF67651368DD43144B50 |
