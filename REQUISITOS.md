@@ -5,7 +5,7 @@ Fecha de revisión documental: 2026-12-04. Base: solicitud actual y resumen recu
 | Requisito | Estado | Evidencia o pendiente |
 |---|---|---|
 | Nombre VPN-IPsec-IKEv2-VTI-2388 | Preparado | Nombre del repositorio y carpeta del borrador |
-| Repositorio GitHub privado | Creado | Repositorio privado creado en GitHub; contenido en estado de borrador. |
+| Repositorio GitHub público | Creado | Visibilidad pública solicitada por el autor; contenido en estado de borrador. |
 | README en español | Preparado como borrador | README.md; pendientes declarados |
 | configuraciones/, imagenes/, scripts/ | Preparado | Directorios con documentación y comandos |
 | Cuatro running-config reales | Pendiente | R1, R2, ISP y SW1 sanitizados |
@@ -39,4 +39,4 @@ Fecha de revisión documental: 2026-12-04. Base: solicitud actual y resumen recu
 4. Enlace real del video cuando esté grabado.
 5. Evidencias originales de DHCP, VLAN, Port Security, NAT, direcciones, Internet desde ambas Kali, estados IKEv2/IPsec/Tunnel0, contadores antes/después, ping entre sedes, SSH, HTTP, traceroute y caída/recuperación del túnel. Las cuatro capturas Wireshark ya se recuperaron y no es necesario reenviarlas.
 
-Mantener el repositorio **privado** mientras se completan y revisan los materiales. Nunca compartir tokens ni contraseñas por el chat. No cambiar a público.
+El autor solicitó que el repositorio fuera **público**. Revisar y sanitizar cada material nuevo antes de incorporarlo. Nunca compartir tokens ni contraseñas por el chat.

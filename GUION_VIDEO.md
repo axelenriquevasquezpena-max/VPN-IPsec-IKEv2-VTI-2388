@@ -13,7 +13,7 @@ Guion preparado; video pendiente. Los resultados deben narrarse según lo que re
 | 5:05–6:15 | Demostrar ping, SSH, HTTP y recorrido desde Kali 1. | Comandos de Kali 1 de la guía. No narrar éxito si hay timeout. |
 | 6:15–7:25 | Explicar la prueba reportada con túnel inactivo: LAN remota inaccesible e Internet operativo; luego recuperación. | Insertar evidencia real antes/durante/después. Este bloque queda pendiente: no se modifica el laboratorio para prepararlo. |
 | 7:25–9:10 | Abrir las capturas reales: ESP, ICMP y comparación. Mostrar direcciones y filtro. | `esp`, `icmp && ip.addr == 8.8.8.8`. Explicar que ESP observado no prueba por sí solo el algoritmo negociado. |
-| 9:10–9:40 | Concluir únicamente con los resultados demostrados. Mostrar el repositorio privado si ya existe. | Indicar pendientes honestamente si todavía quedan. |
+| 9:10–9:40 | Concluir únicamente con los resultados demostrados. Mostrar el repositorio. | Indicar pendientes honestamente si todavía quedan. |
 
 ## Preparación y límites
 

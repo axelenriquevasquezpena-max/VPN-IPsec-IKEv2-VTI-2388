@@ -2,7 +2,7 @@
 
 **Video de demostración: pendiente de recibir el enlace real.**
 
-**Estado: borrador documental para el repositorio privado VPN-IPsec-IKEv2-VTI-2388, pendiente de completar evidencias.** No es todavía una entrega final. Se omiten los datos personales por petición del autor.
+**Estado: borrador documental para el repositorio público VPN-IPsec-IKEv2-VTI-2388, pendiente de completar evidencias.** No es todavía una entrega final. Se omiten los datos personales por petición del autor.
 
 ## Introducción y objetivos
 
@@ -103,7 +103,7 @@ Para respaldarlas se necesitan capturas o salidas antes/durante/después, identi
 
 El [guion de video](GUION_VIDEO.md) propone una duración de 9 minutos y 40 segundos. La [matriz de requisitos](REQUISITOS.md) separa lo preparado de lo pendiente. El enunciado original es necesario para confirmar los criterios del profesor.
 
-No se genera un archivo final de entrega con enlaces ficticios. Cuando existan repositorio privado y video, el archivo de entrega contendrá esos dos enlaces, uno por línea. Cualquier identificación exigida por el centro se entregará por su canal privado, fuera de este repositorio.
+No se genera un archivo final de entrega con enlaces ficticios. Cuando estén disponibles los enlaces del repositorio y del video, el archivo de entrega contendrá esos dos enlaces, uno por línea. Cualquier identificación exigida por el centro se entregará por su canal privado, fuera de este repositorio.
 
 ## Conclusión provisional
 
