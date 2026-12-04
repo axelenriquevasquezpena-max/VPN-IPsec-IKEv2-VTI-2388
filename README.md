@@ -140,7 +140,7 @@ Para respaldarlas se necesitan capturas o salidas antes/durante/después, identi
 
 ## Video y entrega
 
-El [guion de video](GUION_VIDEO.md) organiza una demostración en vivo de 9 minutos y 40 segundos. La [matriz de requisitos](REQUISITOS.md) contrasta el material disponible con los seis objetivos y entregables del enunciado recibido. Faltan el video de YouTube y las imágenes de varias pruebas para cerrar la entrega.
+El autor indica que ya grabó el video; falta recibir su enlace de YouTube y revisar su contenido. La [matriz de requisitos](REQUISITOS.md) contrasta el material disponible con los seis objetivos y entregables del enunciado recibido. Faltan imágenes de varias pruebas para cerrar la entrega.
 
 No se genera un archivo final de entrega con enlaces ficticios. Cuando estén disponibles los enlaces del repositorio y del video, el archivo de entrega contendrá esos dos enlaces, uno por línea. Cualquier identificación exigida por el centro se entregará por su canal privado, fuera de este repositorio.
 
