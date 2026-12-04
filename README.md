@@ -1,8 +1,6 @@
 # VPN Site-to-Site IPsec con IKEv2 y VTI
 
-**Video de demostración: pendiente de recibir el enlace real.**
-
-**Estado: borrador documental para el repositorio público VPN-IPsec-IKEv2-VTI-2388, pendiente de completar evidencias.** No es todavía una entrega final. Se omiten los datos personales por petición del autor.
+**Video de demostración: https://youtu.be/AaxX0k6K_Gk**
 
 ## Introducción y objetivos
 
