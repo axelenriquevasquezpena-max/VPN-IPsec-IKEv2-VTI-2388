@@ -175,12 +175,6 @@ Los contadores de cifrado y descifrado coinciden con encapsulación y desencapsu
 
 La captura contiene `no shutdown`. La consulta inmediata de interfaces todavía muestra Tunnel0 up/down; después aparece el evento de protocolo up y una nueva asociación IKEv2 READY, junto con la anterior en DELETE. Se conserva esta transición sin describir la primera consulta como up/up. Las pruebas de recuperación del cliente se recibieron por separado y permanecen fuera del repositorio público por contener identificación personal.
 
-## Video y entrega
-
-El autor indica que ya grabó el video; falta recibir su enlace de YouTube y revisar su contenido. La [matriz de requisitos](REQUISITOS.md) contrasta el material disponible con los seis objetivos y entregables del enunciado recibido. Faltan imágenes de varias pruebas para cerrar la entrega.
-
-No se genera un archivo final de entrega con enlaces ficticios. Cuando estén disponibles los enlaces del repositorio y del video, el archivo de entrega contendrá esos dos enlaces, uno por línea. Cualquier identificación exigida por el centro se entregará por su canal privado, fuera de este repositorio.
-
 ## Conclusión provisional
 
 Las configuraciones respaldan el diseño IKEv2/VTI, NAT y DHCP, y la configuración de acceso del switch. Las imágenes respaldan la topología, ESP entre extremos e ICMP hacia Internet en el enlace observado. La salida de R2 añade evidencia de interfaces y rutas. Para cerrar la práctica faltan las imágenes de las restantes pruebas, la identificación docente por un canal adecuado y la demostración en vivo en YouTube.
