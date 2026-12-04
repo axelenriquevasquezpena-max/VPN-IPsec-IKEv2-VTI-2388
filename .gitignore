@@ -1,0 +1,15 @@
+# Evitar incorporación accidental de archivos brutos y secretos.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.pcap
+*.pcapng
+*-raw.*
+*sin-sanitizar*
+privado/
+originales/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,67 @@
+COMANDOS PROPUESTOS; NO SON RESULTADOS NI UN SCRIPT EJECUTADO
+Usar solo en el laboratorio de esta práctica. La disponibilidad depende de la imagen IOS y de las herramientas ya instaladas.
+
+R1 y R2: direccionamiento, rutas, IKEv2 e IPsec
+show ip interface brief
+show interfaces Tunnel0
+show ip route
+show crypto ikev2 sa
+show crypto ipsec sa
+show crypto session
+show ip nat statistics
+show ip nat translations
+show access-lists
+
+R1: DHCP
+show ip dhcp pool
+show ip dhcp binding
+
+SW1: VLAN y seguridad de puerto; comprobar ambos puertos del diseño
+show vlan brief
+show interfaces GigabitEthernet0/0 switchport
+show interfaces GigabitEthernet0/1 switchport
+show port-security
+show port-security interface GigabitEthernet0/1
+show port-security address
+
+ISP: rutas y NAT
+show ip interface brief
+show ip route
+show ip nat statistics
+show ip nat translations
+
+Kali 1: interfaces, rutas y pruebas activas de conectividad
+date -Is
+ip -br address
+ip route
+ping -c 4 -W 2 10.88.23.10
+ping -c 4 -W 2 8.8.8.8
+curl --connect-timeout 5 --max-time 10 http://10.88.23.10/
+traceroute -n -m 8 -w 1 10.88.23.10
+
+SSH desde Kali 1: usar el usuario real ya existente en Kali 2; no grabar credenciales.
+Comando orientativo (sustituir USUARIO_EXISTENTE antes de usar):
+ssh -o ConnectTimeout=5 USUARIO_EXISTENTE@10.88.23.10
+Verificar la huella del servidor por un canal fiable antes de aceptar una clave desconocida.
+Salir de la sesión con exit.
+
+Kali 2: servicios, dirección y conectividad inversa
+date -Is
+ip -br address
+ip route
+systemctl is-active ssh apache2
+ss -lnt
+ping -c 4 -W 2 10.23.88.21
+ping -c 4 -W 2 8.8.8.8
+La IP DHCP de Kali 1 debe contrastarse antes de la prueba inversa.
+
+CONTADORES
+Recoger show crypto ipsec sa antes y después de las pruebas. Comparar encaps/decaps y errores sin borrar contadores. No considerar un valor aislado como aumento.
+
+FILTROS DE WIRESHARK sobre la captura existente del enlace R1–ISP
+esp
+icmp && ip.addr == 8.8.8.8
+esp || (icmp && ip.addr == 8.8.8.8)
+
+PRUEBA DE TUNEL INACTIVO
+Pendiente de evidencias originales antes/durante/después. Esta guía no apaga interfaces ni altera el laboratorio.
