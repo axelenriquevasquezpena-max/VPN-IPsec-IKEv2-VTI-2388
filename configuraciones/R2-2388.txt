@@ -1,0 +1,108 @@
+! Last configuration change at 14:00:18 UTC Fri Dec 4 2026
+version 16.8
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+no platform punt-keepalive disable-kernel-core
+platform console serial
+!
+hostname R2-2388
+boot-start-marker
+boot-end-marker
+no aaa new-model
+subscriber templating
+multilink bundle-name authenticated
+license udi pid CSR1000V sn [REDACTADO]
+no license smart enable
+diagnostic bootup level minimal
+spanning-tree extend system-id
+redundancy
+!
+crypto ikev2 proposal PROP-VPN
+ encryption aes-cbc-256
+ integrity sha256
+ group 14
+!
+crypto ikev2 policy POLICY-VPN
+ proposal PROP-VPN
+!
+crypto ikev2 keyring KEYRING-VPN
+ peer R1
+  address 172.23.88.1
+  pre-shared-key [REDACTADO]
+ !
+!
+crypto ikev2 profile PROFILE-IKEV2
+ match identity remote address 172.23.88.1 255.255.255.255
+ authentication remote pre-share
+ authentication local pre-share
+ keyring local KEYRING-VPN
+!
+crypto ipsec transform-set TS-VPN esp-aes 256 esp-sha256-hmac
+ mode tunnel
+!
+crypto ipsec profile PROFILE-IPSEC
+ set transform-set TS-VPN
+ set ikev2-profile PROFILE-IKEV2
+!
+interface Tunnel0
+ ip address 172.23.88.10 255.255.255.252
+ tunnel source GigabitEthernet1
+ tunnel mode ipsec ipv4
+ tunnel destination 172.23.88.1
+ tunnel protection ipsec profile PROFILE-IPSEC
+!
+interface GigabitEthernet1
+ description WAN-ISP
+ ip address 172.23.88.5 255.255.255.252
+ ip nat outside
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet2
+ description LAN-SERVIDOR
+ ip address 10.88.23.1 255.255.255.0
+ ip nat inside
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet3
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet4
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+ip nat inside source list NAT-INTERNET interface GigabitEthernet1 overload
+ip forward-protocol nd
+ip http server
+ip http authentication local
+ip http secure-server
+ip route 0.0.0.0 0.0.0.0 172.23.88.6
+ip route 10.23.88.0 255.255.255.0 Tunnel0
+!
+ip access-list extended NAT-INTERNET
+ deny   ip 10.88.23.0 0.0.0.255 10.23.88.0 0.0.0.255
+ permit ip 10.88.23.0 0.0.0.255 any
+!
+control-plane
+line con 0
+ stopbits 1
+line vty 0 4
+ login
+!
+wsma agent exec
+wsma agent config
+wsma agent filesys
+wsma agent notify
+!
+end

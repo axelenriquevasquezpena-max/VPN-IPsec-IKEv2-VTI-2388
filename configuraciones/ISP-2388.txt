@@ -1,0 +1,64 @@
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+hostname ISP-2388
+boot-start-marker
+boot-end-marker
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+ip auth-proxy max-nodata-conns 3
+ip admission max-nodata-conns 3
+no ip domain lookup
+ip tcp synwait-time 5
+!
+interface FastEthernet0/0
+ description CONEXION-R1
+ ip address 172.23.88.2 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description CONEXION-R2
+ ip address 172.23.88.6 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ description CONEXION-INTERNET
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+ip nat inside source list NAT-ISP interface FastEthernet1/0 overload
+!
+ip access-list standard NAT-ISP
+ permit 172.23.88.0 0.0.0.3
+ permit 172.23.88.4 0.0.0.3
+!
+no cdp log mismatch duplex
+control-plane
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+end

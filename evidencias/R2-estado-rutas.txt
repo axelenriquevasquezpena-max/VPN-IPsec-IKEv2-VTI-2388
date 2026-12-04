@@ -1,0 +1,33 @@
+R2-2388#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       172.23.88.5     YES NVRAM  up                    up
+GigabitEthernet2       10.88.23.1      YES NVRAM  up                    up
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down
+GigabitEthernet4       unassigned      YES NVRAM  administratively down down
+Tunnel0                172.23.88.10    YES manual up                    up
+R2-2388#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is 172.23.88.6 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 172.23.88.6
+      10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks
+S        10.23.88.0/24 is directly connected, Tunnel0
+C        10.88.23.0/24 is directly connected, GigabitEthernet2
+L        10.88.23.1/32 is directly connected, GigabitEthernet2
+      172.23.0.0/16 is variably subnetted, 4 subnets, 2 masks
+C        172.23.88.4/30 is directly connected, GigabitEthernet1
+L        172.23.88.5/32 is directly connected, GigabitEthernet1
+C        172.23.88.8/30 is directly connected, Tunnel0
+L        172.23.88.10/32 is directly connected, Tunnel0
+R2-2388#
+*Dec  4 14:40:45.557: %LINEPROTO-5-UPDOWN: Line protocol on Interface Tunnel0, changed state to down
+*Dec  4 14:41:58.958: %LINEPROTO-5-UPDOWN: Line protocol on Interface Tunnel0, changed state to up

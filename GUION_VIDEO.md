@@ -1,24 +1,24 @@
-# Guion de demostración — 9 minutos y 40 segundos
+# Guion de demostración en vivo — 9 minutos y 40 segundos
 
-Guion preparado; video pendiente. Los resultados deben narrarse según lo que realmente se vea. Consultar los comandos completos en [scripts/verificacion.txt](scripts/verificacion.txt). Preparar ventanas y usar herramientas ya instaladas, sin mostrar credenciales, datos personales ni notificaciones privadas.
+Preparar las ventanas y practicar el recorrido antes de grabar. El enunciado exige solo demostración en vivo, cara y voz, fecha y hora, duración máxima de 10 minutos y publicación únicamente en YouTube. No sustituir una prueba por una captura anterior ni editar para ocultar fallos.
 
-| Tiempo | Imagen y explicación | Consulta o evidencia |
+| Tiempo | Demostración en vivo | Consultas y observaciones |
 |---|---|---|
-| 0:00–0:30 | «Esta práctica conecta dos sedes mediante una VPN IPsec con IKEv2 y VTI». Mostrar fecha y hora. | `date -Is` |
-| 0:30–1:20 | Mostrar topología real y explicar routers, ISP, switch y clientes. | Captura pendiente; indicar enlaces WAN y LAN. |
-| 1:20–2:05 | Recorrer direccionamiento y puerta de enlace de cada sede. | `show ip interface brief`, `ip -br address`, `ip route`. |
-| 2:05–3:10 | Explicar DHCP, VLAN 23 y Port Security. Mostrar valores reales. | R1: `show ip dhcp binding`; SW1: `show vlan brief`, `show port-security interface GigabitEthernet0/1`. |
-| 3:10–4:00 | Explicar NAT y su exclusión entre sedes. Comprobar Internet desde ambas Kali. | `show ip nat translations`, `show access-lists`, `ping -c 4 -W 2 8.8.8.8`. La exclusión exacta debe contrastarse con running-config. |
-| 4:00–5:05 | Mostrar Tunnel0, negociación y asociaciones; comparar contadores antes y después del tráfico. | R1/R2: `show interfaces Tunnel0`, `show crypto ikev2 sa`, `show crypto ipsec sa`. |
-| 5:05–6:15 | Demostrar ping, SSH, HTTP y recorrido desde Kali 1. | Comandos de Kali 1 de la guía. No narrar éxito si hay timeout. |
-| 6:15–7:25 | Explicar la prueba reportada con túnel inactivo: LAN remota inaccesible e Internet operativo; luego recuperación. | Insertar evidencia real antes/durante/después. Este bloque queda pendiente: no se modifica el laboratorio para prepararlo. |
-| 7:25–9:10 | Abrir las capturas reales: ESP, ICMP y comparación. Mostrar direcciones y filtro. | `esp`, `icmp && ip.addr == 8.8.8.8`. Explicar que ESP observado no prueba por sí solo el algoritmo negociado. |
-| 9:10–9:40 | Concluir únicamente con los resultados demostrados. Mostrar el repositorio. | Indicar pendientes honestamente si todavía quedan. |
+| 0:00–0:25 | Mostrar fecha y hora, cara y voz; indicar brevemente que se conecta una LAN de usuarios con un servidor mediante IKEv2/VTI. | `date -Is`; evitar notificaciones y credenciales en pantalla. |
+| 0:25–1:15 | Mostrar topología e interfaces de routers y clientes. | `show ip interface brief`, `ip -br address`, `ip route`. Resolver antes de grabar la identificación docente de la topología. |
+| 1:15–2:30 | Demostrar DHCP, VLAN de usuarios y seguridad del puerto. | R1: `show ip dhcp binding`; SW1: `show vlan brief`, `show port-security interface GigabitEthernet0/1`. Ocultar la MAC si se muestra. |
+| 2:30–3:35 | Probar Internet desde ambas Kali y mostrar NAT y rutas. | `ping -c 4 -W 2 8.8.8.8` en cada Kali; `show ip nat translations` en los routers; `show ip route` en ISP para comprobar que no conoce las LAN. |
+| 3:35–4:40 | Mostrar asociaciones IKEv2/IPsec y Tunnel0 de ambos extremos. | `show crypto ikev2 sa`, `show crypto ipsec sa`, `show interfaces Tunnel0`. Comparar contadores antes/después del tráfico. No mostrar keyring ni PSK. |
+| 4:40–5:55 | Demostrar acceso al servidor desde la LAN de usuarios. | Ping a 10.88.23.10; sesión SSH con una cuenta ya existente; `curl --connect-timeout 5 --max-time 10 http://10.88.23.10/`; `traceroute -n -m 8 -w 1 10.88.23.10`. |
+| 5:55–7:35 | Demostrar dependencia: caída del túnel, fallo de acceso entre sedes, Internet conservado y recuperación. | Repetir ping, SSH y HTTP con tiempos de espera acotados; comprobar Internet durante la caída y el acceso al servidor tras recuperar el túnel. Esta parte exige una sesión autorizada para cambiar el estado del túnel; no se ha ejecutado en esta preparación. |
+| 7:35–9:20 | Capturar en el enlace R1–ISP mientras se genera tráfico entre sedes y hacia Internet. | Filtros `esp` e `icmp && ip.addr == 8.8.8.8`; comparar protocolos, direcciones y campos visibles. Mostrar que los contadores IPsec cambian con el tráfico entre sedes. |
+| 9:20–9:40 | Mostrar brevemente el repositorio y cerrar con lo demostrado. | No afirmar resultados que no aparecieron en la demostración. |
 
-## Preparación y límites
+## Preparación
 
-- Grabar las pruebas solo cuando los archivos y equipos correctos estén identificados. No incluir pantallas de running-config sin sanitizar.
-- La demostración de caída necesita evidencia original o una sesión posterior autorizada expresamente para modificar el túnel. No se ejecutó aquí.
-- El resumen previo menciona nombre, matrícula, rostro y voz como requisitos. Falta el enunciado para confirmarlos. Este borrador omite datos personales; cualquier requisito de identificación se coordinará por el canal privado del centro y no se incorporará al repositorio.
-- Un enlace de video no listado puede ser reenviado. Revisar su contenido y el acceso solicitado antes de compartirlo.
-- Si una prueba tarda más, reducir explicación; no editar para ocultar fallos ni presentar resultados simulados.
+- Usar solo herramientas ya instaladas. No ejecutar cambios de red desde este guion automáticamente.
+- Confirmar que el servidor SSH/web está funcionando y que se conocen sus credenciales, sin ponerlas en archivos, comandos grabados ni pantalla.
+- Consultar [scripts/verificacion.txt](scripts/verificacion.txt) para los comandos. Son consultas propuestas, no resultados obtenidos.
+- El requisito de identificación y cara debe resolverse de acuerdo con el profesor y la petición de no publicar datos personales en el repositorio. Un enlace no listado de YouTube puede reenviarse; no equivale a acceso privado.
+- No grabar running-config completo: contiene secretos. Demostrar estados de SA sin revelar claves.
+- El video sigue pendiente y no puede certificarse su duración ni cumplimiento hasta revisarlo.
