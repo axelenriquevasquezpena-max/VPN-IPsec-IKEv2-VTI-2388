@@ -31,7 +31,7 @@ Cinco capturas originales recibidas del autor el 2026-12-04, revisadas visualmen
 
 ## NAT, contadores posteriores y reactivación
 
-Seis capturas originales del autor recibidas el 2026-12-04, revisadas visualmente y copiadas sin edición. Las imágenes de clientes recibidas en el mismo envío y la captura posterior de traceroute no se incorporan porque contienen identificación personal. El README describe sus resultados y límites sin reproducir esa identificación.
+Seis capturas originales del autor recibidas el 2026-12-04, revisadas visualmente y copiadas sin edición. Las imágenes de clientes se mantuvieron inicialmente fuera del repositorio hasta recibir autorización expresa. Su publicación posterior se registra en la sección siguiente.
 
 | Archivo | Origen | SHA-256 |
 |---|---|---|
@@ -41,3 +41,19 @@ Seis capturas originales del autor recibidas el 2026-12-04, revisadas visualment
 | r1-ipsec-posterior.png | Captura del autor | 072F402BE3BDBD8B8FE28D297A4609B07747B33AF719B6A38D2D97BA59EE7646 |
 | r2-ipsec-posterior.png | Captura del autor | F7F51BA33386F672FC8A798A187E42A431C9404B30B547DEFB9C1CD2FB2A0E0D |
 | r1-reactivacion.png | Captura del autor | 006299D7CCBB219B664C4C9B37D41EBE66D8D233F9C5E2C174925B0C16182D53 |
+
+
+## Capturas de clientes autorizadas para publicación
+
+El autor autorizó expresamente publicar sin edición las capturas de las máquinas virtuales. Se conservan los nombres de usuario y rótulos del laboratorio tal como aparecen. No hay contraseñas visibles. Se publica el traceroute válido de tres saltos; las dos capturas previas de un solo salto no se utilizan como evidencia entre sedes.
+
+| Archivo | Origen | SHA-256 |
+|---|---|---|
+| kali1-internet.png | Captura del autor | 360FCCAB5975093709AA658CDDE2E5ECD52C695DAB6DA636EBD4ABCAAA1C400C |
+| kali2-internet.png | Captura del autor | AAF65F30D4BAAA5BE70BBCAD5D37A214531A795C47A4D8C33D4D4A69C34A5400 |
+| kali1-ping-servidor.png | Captura del autor | 8A913BC2EFD88E357351B9817E9FD16AB23D491B43E86F3B2CCCE902362F0419 |
+| kali1-web-servidor.png | Captura del autor | 3D0997C621CAB276E679563E3E6EBF3AB75D8397EEE244BBE8A97DD6CF7F89F3 |
+| kali1-ssh-servidor.png | Captura del autor | E4DAC7EDFA2D83B58AA901BF7E99AD974506D13740710D018986D84741C67F89 |
+| kali1-vpn-inactiva.png | Captura del autor | AD1BE5B828F04F925B504CC24F68F8E8B34EA54E158270F941410E1BE6E18789 |
+| kali1-vpn-recuperada.png | Captura del autor | 02A7AD39B5758D9FF1666FA16B32870B9DB255C88D562A7F61648F4FFAF73D12 |
+| kali1-traceroute.png | Captura del autor | 36F5B95D67CCB6A08C97B953E98B094E700583784E8C515B73C4DBE87DA88612 |

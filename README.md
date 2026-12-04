@@ -1,12 +1,12 @@
 # VPN Site-to-Site IPsec con IKEv2 y VTI
 
-**Video de demostración: https://youtu.be/AaxX0k6K_Gk**
+**Video de demostración: [Ver en YouTube](https://youtu.be/AaxX0k6K_Gk)**
 
 ## Introducción y objetivos
 
 Este proyecto documenta una práctica de conexión entre dos sedes en GNS3 mediante IPsec, negociación IKEv2 y una interfaz de túnel virtual (VTI). Busca separar la conectividad entre sedes, protegida por la VPN, de la salida a Internet y documentar las pruebas de red y servicios.
 
-La documentación se apoya en los cuatro running-config, la topología, cuatro capturas de Wireshark, cinco capturas de verificación de SW1/R1/ISP/R2 y salidas de interfaces y rutas de R2 proporcionadas por el autor. Se recibieron también los requisitos del laboratorio. Las configuraciones están sanitizadas; las pruebas que aún carecen de evidencia se identifican como pendientes. No se ejecutó ninguna acción sobre GNS3 durante la preparación documental.
+La documentación se apoya en los cuatro running-config, la topología, las capturas de Wireshark, las verificaciones de routers y switch y las pruebas de conectividad y servicios de ambas Kali proporcionadas por el autor. Se recibieron también los requisitos del laboratorio. Las configuraciones están sanitizadas; las pruebas que aún carecen de evidencia se identifican como pendientes. No se ejecutó ninguna acción sobre GNS3 durante la preparación documental.
 
 ## Topología
 
@@ -48,7 +48,7 @@ La captura recibida confirma estos enlaces y muestra los nodos NAT1, ISP, R1, R2
 | Kali 1 | eth0 | 10.23.88.21/24, DHCP; puede cambiar |
 | Kali 2 | eth0 | 10.88.23.10/24, estática |
 
-Las direcciones y máscaras de R1, R2 y Fa0/0–Fa0/1 del ISP están respaldadas por sus configuraciones. La captura del ISP confirma Fa1/0 con 192.168.42.80 por DHCP, la red conectada 192.168.42.0/24 y la ruta predeterminada por 192.168.42.1. R1 muestra una concesión activa para 10.23.88.21; faltan las salidas de los propios clientes para contrastar sus direcciones y rutas. El pool DHCP anuncia 10.23.88.1 como gateway; 10.88.23.1 es el gateway previsto para Kali 2.
+Las direcciones y máscaras de R1, R2 y Fa0/0–Fa0/1 del ISP están respaldadas por sus configuraciones. La captura del ISP confirma Fa1/0 con 192.168.42.80 por DHCP, la red conectada 192.168.42.0/24 y la ruta predeterminada por 192.168.42.1. R1 muestra una concesión activa para 10.23.88.21; las capturas de ambos clientes confirman sus direcciones y rutas. El pool DHCP anuncia 10.23.88.1 como gateway; la ruta predeterminada de Kali 2 utiliza 10.88.23.1.
 
 ## Configuración documentada
 
@@ -130,13 +130,51 @@ La captura comparativa contiene además solicitudes ICMP hacia 192.168.16.1 y 19
 
 El [inventario de evidencias](imagenes/INVENTARIO.md) registra origen, límites y hashes para comprobar que las copias conservan los bytes originales.
 
-## Pruebas reportadas y pendientes de respaldo
+## Pruebas de los clientes y servicios
 
-Se recibieron capturas de ambas Kali con sus direcciones, rutas e Internet (4 respuestas de 4, sin pérdida en cada cliente), ping al servidor, página web y sesión SSH. Otra captura muestra ping al servidor con 100 % de pérdida, timeout de HTTP y de conexión SSH, mientras el ping a Internet obtiene 4 respuestas de 4. Tras la reactivación se observa ping al servidor sin pérdida, respuesta HTML y acceso SSH. Estas imágenes permanecen fuera del repositorio público porque contienen identificación personal. Por ello aún falta incorporar versiones aptas para publicación para cumplir el requisito de imágenes incrustadas de cada objetivo.
+### Direcciones, rutas e Internet desde ambas sedes
 
-La última captura de traceroute muestra tres saltos: 10.23.88.1, 172.23.88.10 y 10.88.23.10, coherentes con el gateway de la sede de usuarios, el extremo remoto de Tunnel0 y el servidor. Sustituye como evidencia útil a la captura previa de un solo salto, cuyo origen no estaba claro. La nueva imagen también contiene identificación personal y queda fuera del repositorio público.
+![Kali 1: dirección, ruta e Internet](imagenes/kali1-internet.png)
 
-Para respaldarlas se necesitan capturas o salidas antes/durante/después, identificando el dispositivo y momento. Un único contador IPsec no acredita un incremento: hacen falta dos lecturas comparables. La prueba de caída requiere observaciones separadas de ping, SSH, HTTP e Internet.
+Kali 1 muestra eth0 con 10.23.88.21/24, ruta por defecto a 10.23.88.1 y cuatro respuestas de cuatro al ping a 8.8.8.8, sin pérdida.
+
+![Kali 2: dirección, ruta e Internet](imagenes/kali2-internet.png)
+
+Kali 2 muestra eth0 con 10.88.23.10/24, ruta por defecto a 10.88.23.1 y cuatro respuestas de cuatro al ping a 8.8.8.8, sin pérdida.
+
+### Acceso al servidor con la VPN disponible
+
+![Ping al servidor de la sede 2](imagenes/kali1-ping-servidor.png)
+
+El ping a 10.88.23.10 obtiene cuatro respuestas de cuatro, sin pérdida.
+
+![Página web de la sede 2](imagenes/kali1-web-servidor.png)
+
+El navegador muestra la página «Servidor Web - Sede 2» en http://10.88.23.10/. La captura de recuperación incluida más abajo confirma también la recepción del HTML mediante curl.
+
+![Sesión SSH al servidor](imagenes/kali1-ssh-servidor.png)
+
+La conexión SSH a 10.88.23.10 llega al intérprete de comandos remoto y permite ejecutar hostname. Se ve el aviso de contraseña, pero no su valor. Ambas máquinas usan el hostname kali; por eso el nombre por sí solo no diferencia las sedes y se contrastan las direcciones mostradas en las demás pruebas.
+
+### Traceroute entre sedes
+
+![Traceroute desde la sede de usuarios al servidor](imagenes/kali1-traceroute.png)
+
+La captura muestra 10.23.88.1 → 172.23.88.10 → 10.88.23.10, coherentes con el gateway de usuarios, el extremo remoto de Tunnel0 y el servidor. Se utiliza esta captura de tres saltos; las capturas previas de un solo salto no acreditaban el recorrido desde el cliente.
+
+### Fallo entre sedes e Internet conservado
+
+![Fallo de acceso al servidor con Internet disponible](imagenes/kali1-vpn-inactiva.png)
+
+Durante la prueba reportada con el túnel desactivado, el ping a 10.88.23.10 pierde los cuatro paquetes; HTTP termina por timeout y SSH no puede establecer conexión con el puerto 22. El ping a 8.8.8.8 obtiene cuatro respuestas sin pérdida. El nombre genérico escrito en el intento SSH no explica este resultado: el timeout ocurre antes de la autenticación. La página visible detrás de la terminal es una ventana anterior y no se cuenta como respuesta HTTP durante la caída.
+
+No se recibió una captura de la orden shutdown ni del estado del túnel en ese mismo instante. La secuencia completa de desactivación debe contrastarse con el video; el fallo de conectividad aislado no prueba su causa.
+
+### Recuperación de ping, HTTP y SSH
+
+![Acceso al servidor recuperado](imagenes/kali1-vpn-recuperada.png)
+
+La captura posterior muestra cuatro respuestas al ping del servidor sin pérdida, HTML devuelto por curl y una nueva sesión SSH. El comando de ping a Internet figura en la secuencia escrita, pero su resultado posterior no está visible porque la terminal está dentro de SSH; no se atribuye a esta imagen un resultado que no muestra. La continuidad de Internet durante el fallo sí aparece en la imagen anterior.
 
 ### Traducciones NAT y estadísticas
 
@@ -171,8 +209,8 @@ Los contadores de cifrado y descifrado coinciden con encapsulación y desencapsu
 
 ![Reactivación de Tunnel0 y negociación IKEv2 en R1](imagenes/r1-reactivacion.png)
 
-La captura contiene `no shutdown`. La consulta inmediata de interfaces todavía muestra Tunnel0 up/down; después aparece el evento de protocolo up y una nueva asociación IKEv2 READY, junto con la anterior en DELETE. Se conserva esta transición sin describir la primera consulta como up/up. Las pruebas de recuperación del cliente se recibieron por separado y permanecen fuera del repositorio público por contener identificación personal.
+La captura contiene `no shutdown`. La consulta inmediata de interfaces todavía muestra Tunnel0 up/down; después aparece el evento de protocolo up y una nueva asociación IKEv2 READY, junto con la anterior en DELETE. Se conserva esta transición sin describir la primera consulta como up/up. Las pruebas de recuperación del cliente se muestran en la sección anterior.
 
-## Conclusión provisional
+## Conclusión
 
-Las configuraciones respaldan el diseño IKEv2/VTI, NAT y DHCP, y la configuración de acceso del switch. Las imágenes respaldan la topología, ESP entre extremos e ICMP hacia Internet en el enlace observado. La salida de R2 añade evidencia de interfaces y rutas. Para cerrar la práctica faltan las imágenes de las restantes pruebas, la identificación docente por un canal adecuado y la demostración en vivo en YouTube.
+Las configuraciones respaldan el diseño IKEv2/VTI, NAT y DHCP, y la configuración de acceso del switch. Las imágenes respaldan la topología, ESP entre extremos e ICMP hacia Internet en el enlace observado. La salida de R2 añade evidencia de interfaces y rutas. Las capturas de clientes respaldan Internet desde ambas sedes, acceso a servicios, traceroute y recuperación. El video de demostración está enlazado al inicio. La imagen de topología no incluye nombre completo y matrícula, requisito docente que aún debe resolverse.
